@@ -404,19 +404,89 @@ fieldset { border: 0; padding: 0; }
 
 }
 @media (max-width: 600px) {
-  /* Cinemate: drop the font files into public/fonts/ (see README note in that folder).
-   Until they are there the browser falls back to Faculty Glyphic. */
-@font-face {
-  font-family: 'Cinemate';
-  src: url('/fonts/Cinemate.woff2') format('woff2'), url('/fonts/Cinemate.woff') format('woff'),
-       url('/fonts/Cinemate.otf') format('opentype'), url('/fonts/Cinemate.ttf') format('truetype');
-  font-display: swap;
-}
-:root { --fs-body: 1rem; }
-  .focus-grid, .wgrid, .ab-bio-more { grid-template-columns: 1fr; }
-  .ab-facts { grid-template-columns: 1fr; row-gap: 20px; }
-  .ab-focus-row { grid-template-columns: 40px minmax(0, 1fr); }
+  :root { --fs-body: 1rem; --header: 64px; --fs-display: 2.25rem; --fs-h2: 1.75rem; --fs-h3: 1.125rem; }
+
+  /* Compact phone rhythm: same design, tighter spacing. */
+  .page-head { padding-top: 36px; padding-bottom: 28px; }
+  .section { padding-block: 56px; }
+  .section-head { margin-bottom: 24px; }
+  .spacer { height: 48px; }
+  .eyebrow { margin-bottom: 14px; }
+  .btn { height: 48px; padding: 0 22px; font-size: 15px; }
+  .brand-mark { width: 38px; height: 38px; }
+
+  /* Home */
+  .hero { min-height: 520px; }
+  .hero-card { padding: 22px; }
+  .hero-title { margin-bottom: 20px; font-size: 2rem; }
+  .intro { padding-top: 40px; padding-bottom: 0; gap: 28px; }
+  .intro-foot { margin-top: 24px; gap: 16px; }
+  .intro-photo { max-width: 300px; }
+  .featured { grid-template-columns: 1fr 1fr; max-width: none; gap: 28px 14px; }
+  .tile-meta { margin-top: 10px; gap: 8px; }
+  .tile-title { font-size: 1rem; }
+  .tile-num, .tile-sub { font-size: var(--fs-xs); }
+  .tile-sub { margin-top: 4px; }
+  .focus-item { padding: 14px 0 26px; }
+  .focus-item h3 { margin: 10px 0 6px; }
+  .story { gap: 28px; }
+  .story-text { gap: 24px; }
+  .row-link { padding: 14px 0; }
+
+  /* Work */
+  .wgrid { grid-template-columns: 1fr 1fr; gap: 28px 14px; padding-top: 20px; }
+  .filters { padding: 10px var(--pad) 16px; }
+
+  /* Case study */
+  .case-head { padding-top: 36px; }
+  .back { margin-bottom: 20px; }
+  .case-meta { margin-top: 28px; padding-top: 14px; gap: 14px; }
+  .case-body { padding-block: 48px; gap: 16px; }
+  .case-stack { margin-top: 32px; }
+  .next-inner { padding-block: 56px; gap: 10px; }
+  .next-title { font-size: 2rem; }
+
+  /* About */
+  .ab-head { padding-bottom: 28px; }
+  .ab-facts { grid-template-columns: 1fr 1fr; gap: 18px 14px; margin-top: 28px; }
+  .ab-facts > div { padding-top: 10px; }
+  .ab-facts dd { font-size: var(--fs-sm); }
+  .ab-bio { padding-top: 40px; gap: 8px; }
+  .ab-bio-lead { font-size: 1.375rem; }
+  .ab-bio-more { grid-template-columns: 1fr; margin-top: 24px; gap: 16px; }
+  .ab-bio-cta { gap: 12px; margin-top: 4px; }
+  .ab-principles { padding-bottom: 56px; }
+  .ab-principles-grid { gap: 28px; }
+  .ab-principle { padding-top: 14px; }
+  .ab-principle-n { margin-bottom: 10px; }
+  .ab-focus-row { grid-template-columns: 40px minmax(0, 1fr); padding: 16px 0; }
+  .ab-focus-t { font-size: 1.25rem; }
   .ab-focus-inline { padding-left: 40px; }
+  .ab-focus-inline ul { padding-bottom: 16px; }
+  .tl-card { padding: 20px; }
+  .tl-head { margin-bottom: 16px; }
+  .tl-n { width: 34px; height: 34px; }
+  .tl-title { font-size: 1.375rem; margin-bottom: 14px; }
+  .tl-list { column-gap: 16px; }
+  .tl-list span { padding: 9px 0; font-size: var(--fs-xs); }
+
+  /* Experience */
+  .exp-expand-line { font-size: 1.375rem; overflow-wrap: anywhere; }
+  /* Pull the frame up toward the heading; the empty top of the stage must not block taps. */
+  .exp-expand { margin-top: -12svh; }
+  .exp-expand .scroll-expand__stage { pointer-events: none; }
+  .exp-rail { top: 56px; bottom: 56px; }
+  .role { padding-bottom: 40px; }
+  .role-co { margin: 6px 0 16px; }
+  .role-list li { padding: 11px 0; font-size: var(--fs-sm); }
+
+  /* Contact */
+  .contact { gap: 36px; }
+  .contact-side { gap: 32px; }
+  .form { padding: 20px; }
+  .form-inner { gap: 26px; }
+
+  .focus-grid { grid-template-columns: 1fr; }
   .toolbar-count { display: none; }
   .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
   .filters::-webkit-scrollbar { display: none; }

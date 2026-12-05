@@ -17,12 +17,12 @@ export default function PageExpand({ src, alt = '', title, kicker, line }) {
         title={title}
         scrollHint="Scroll"
         startWidth={narrow ? 86 : 46}
-        startHeight={narrow ? 42 : 56}
+        startHeight={narrow ? 60 : 56}
         startRadius={8}
         endRadius={0}
         mediaZoom={1.3}
-        scrollDistance={1.1}
-        holdDistance={0.3}
+        scrollDistance={narrow ? 0.7 : 1.1}
+        holdDistance={narrow ? 0.12 : 0.3}
         smoothing={0}
         overlayScrim={0.55}
         useWindowScroll
