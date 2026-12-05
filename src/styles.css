@@ -5,14 +5,6 @@
    Cobalt is the complement of the warm oranges in the photos,
    so it stays visible next to them without competing.
    ============================================================ */
-/* Cinemate: drop the font files into public/fonts/ (see README note in that folder).
-   Until they are there the browser falls back to Faculty Glyphic. */
-@font-face {
-  font-family: 'Cinemate';
-  src: url('/fonts/Cinemate.woff2') format('woff2'), url('/fonts/Cinemate.woff') format('woff'),
-       url('/fonts/Cinemate.otf') format('opentype'), url('/fonts/Cinemate.ttf') format('truetype');
-  font-display: swap;
-}
 :root {
   --bg: #F3EEE8;            /* given: warm paper */
   --bg-2: #E9E2D9;          /* paper, one step darker */

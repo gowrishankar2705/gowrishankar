@@ -1,5 +1,5 @@
 export const EMAIL = 'gowrishankars27@outlook.com'
-export const RESUME = 'https://gowrishankar2705.github.io/gowrishankar/Gowrishankar.pdf'
+export const RESUME = `${import.meta.env.BASE_URL}Gowrishankar.pdf`
 export const img = (name) => `${import.meta.env.BASE_URL}images/${name}.jpg`
 export const PORTRAIT = img('portrait')
 
