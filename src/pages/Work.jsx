@@ -2,9 +2,8 @@ import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { EASE, scrollToTarget } from '../hooks'
-import { FILTERS, PROJECTS, img } from '../data'
+import { FILTERS, PROJECTS } from '../data'
 import { Page, Picture, Scramble, Words } from '../components/Motion'
-import PageExpand from '../components/PageExpand'
 
 const COUNTS = Object.fromEntries(FILTERS.map(([k]) => [k, k === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.cat === k).length]))
 
@@ -55,13 +54,6 @@ export default function Work() {
         <Words as="h1" inView={false} delay={0.95} className="display" text="Things I've built, tested and shipped." />
       </section>
 
-      <PageExpand
-        src={img('inspection')}
-        alt="An automated inspection line in a factory"
-        title="Built for the line, the field and the device"
-        kicker={`Work · ${PROJECTS.length} projects`}
-        line="Computer vision, edge AI, multimodal apps and IoT, each one tested where it has to run."
-      />
 
       <section className="wrap">
         <div className="toolbar">

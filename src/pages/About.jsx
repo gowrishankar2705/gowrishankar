@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
 import { EASE, useFinePointer } from '../hooks'
 import { FOCUS, RESUME, SKILLS, img } from '../data'
 import { Arrow, FadeUp, Page, Scramble, Words } from '../components/Motion'
-import PageExpand from '../components/PageExpand'
 
 const FACTS = [
   ['Based in', 'Coimbatore, India'],
@@ -173,13 +172,6 @@ export default function About() {
         </motion.dl>
       </section>
 
-      <PageExpand
-        src={img('maintenance')}
-        alt="Industrial machinery in a plant"
-        title="Engineer first"
-        kicker="Gowrishankar S · Coimbatore, India"
-        line="Computer vision and deep learning that runs on factory lines, edge devices and multimodal apps."
-      />
 
       <section className="wrap section ab-bio">
         <FadeUp as="p" className="label">Who I am</FadeUp>

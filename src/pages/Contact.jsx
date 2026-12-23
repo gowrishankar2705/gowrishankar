@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { EASE, EASE_IO, useCopy, useLocalTime } from '../hooks'
-import { EMAIL, LINKS, img } from '../data'
+import { EMAIL, LINKS } from '../data'
 import { Arrow, FadeUp, Page, Words } from '../components/Motion'
-import PageExpand from '../components/PageExpand'
 
 const TOPICS = ['A full-time role', 'A freelance build', 'A collaboration', 'Something else']
 const MAX = 800
@@ -235,13 +234,6 @@ export default function Contact() {
         </motion.form>
       </section>
 
-      <PageExpand
-        src={img('assistant')}
-        alt="A studio microphone"
-        title="Let's build something that runs"
-        kicker="Coimbatore, India · replies within a day"
-        line={EMAIL}
-      />
 
       <AnimatePresence>
         {copied && (

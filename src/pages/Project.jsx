@@ -2,9 +2,8 @@ import { Link, useParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { EASE } from '../hooks'
 import { CAT_LABEL, PROJECTS } from '../data'
-import { Arrow, FadeUp, Page, Words } from '../components/Motion'
+import { Arrow, FadeUp, Page, Picture, Words } from '../components/Motion'
 import NotFound from './NotFound'
-import PageExpand from '../components/PageExpand'
 
 export default function Project() {
   const { slug } = useParams()
@@ -40,13 +39,10 @@ export default function Project() {
         </motion.dl>
       </section>
 
-      <PageExpand
-        src={p.image}
-        alt=""
-        title={p.title}
-        kicker={`Project ${p.num} of ${PROJECTS.length}`}
-        line={p.area}
-      />
+
+      <section className="wrap case-pic">
+        <Picture src={p.image} alt="" ratio="16 / 9" parallax={0.08} eager delay={1.2} />
+      </section>
 
       <section className="wrap case-body">
         <FadeUp as="p" className="label">Overview</FadeUp>

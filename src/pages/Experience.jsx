@@ -3,8 +3,6 @@ import { motion, useScroll, useSpring } from 'motion/react'
 import { EASE } from '../hooks'
 import { RESUME, ROLES } from '../data'
 import { Arrow, FadeUp, Page, Scramble, Words } from '../components/Motion'
-import PageExpand from '../components/PageExpand'
-import { img } from '../data'
 
 export default function Experience() {
   const ref = useRef(null)
@@ -18,13 +16,6 @@ export default function Experience() {
         <Words as="h1" inView={false} delay={0.95} className="display" text="Since July 2025 at Forge, building AI products end to end." />
       </section>
 
-      <PageExpand
-        src={img('fencing')}
-        alt="A worker walking past machines on a factory floor"
-        title="From the first dataset to the factory floor"
-        kicker="Forge Innovation and Ventures · since July 2025"
-        line="Computer vision, edge AI and multimodal products, built and shipped end to end."
-      />
 
       <section className="wrap section exp" ref={ref}>
         <div className="exp-rail" aria-hidden="true"><motion.span style={{ scaleY: progress }} /></div>
