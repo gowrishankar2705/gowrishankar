@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
 import { EASE, useFinePointer } from '../hooks'
 import { FOCUS, RESUME, SKILLS, img } from '../data'
-import { Arrow, FadeUp, Page, Words } from '../components/Motion'
+import { Arrow, FadeUp, Page, Scramble, Words } from '../components/Motion'
 import PageExpand from '../components/PageExpand'
 
 const FACTS = [
@@ -41,8 +41,9 @@ function ScrollText({ text, className }) {
   )
 }
 function Word({ progress, range, children }) {
-  const opacity = useTransform(progress, range, [0.16, 1])
-  return <><motion.span style={{ opacity }}>{children}</motion.span>{' '}</>
+  const opacity = useTransform(progress, range, [0.12, 1])
+  const filter = useTransform(progress, range, ['blur(5px)', 'blur(0px)'])
+  return <><motion.span style={{ opacity, filter, display: 'inline-block' }}>{children}</motion.span>{' '}</>
 }
 
 /** Areas of work: a list on the left drives a sticky panel on the right. */
@@ -91,7 +92,7 @@ function Focus() {
                 key={active}
                 src={img(FOCUS_IMG[active])}
                 alt=""
-                initial={{ clipPath: 'inset(0% 0% 100% 0%)', scale: 1.15 }}
+                initial={{ clipPath: 'inset(0% 50% 0% 50%)', scale: 1.15 }}
                 animate={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }}
                 exit={{ opacity: 0, transition: { duration: 0.3, delay: 0.35 } }}
                 transition={{ duration: 0.8, ease: EASE }}
@@ -156,7 +157,7 @@ export default function About() {
   return (
     <Page title="About">
       <section className="wrap page-head ab-head">
-        <p className="eyebrow">About</p>
+        <Scramble className="eyebrow" text="About" delay={0.7} />
         <Words as="h1" inView={false} delay={0.95} className="display" text="Engineer first. I like problems you can point a camera at." />
         <motion.dl
           className="ab-facts"

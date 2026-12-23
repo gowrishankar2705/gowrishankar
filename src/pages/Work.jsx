@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { EASE, scrollToTarget } from '../hooks'
 import { FILTERS, PROJECTS, img } from '../data'
-import { Page, Picture, Words } from '../components/Motion'
+import { Page, Picture, Scramble, Words } from '../components/Motion'
 import PageExpand from '../components/PageExpand'
 
 const COUNTS = Object.fromEntries(FILTERS.map(([k]) => [k, k === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.cat === k).length]))
@@ -15,8 +15,8 @@ function Card({ p, i, base }) {
     <motion.li
       layout
       className="tile"
-      initial={{ opacity: 0, y: 48 }}
-      animate={{ opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE, delay: d } }}
+      initial={{ opacity: 0, y: 32, filter: 'blur(8px)' }}
+      animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: EASE, delay: d } }}
       exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.25 } }}
       transition={{ layout: { duration: 0.7, ease: EASE } }}
     >
@@ -51,7 +51,7 @@ export default function Work() {
   return (
     <Page title="Work">
       <section className="wrap page-head">
-        <p className="eyebrow">Work · {PROJECTS.length} projects</p>
+        <Scramble className="eyebrow" text={`Work · ${PROJECTS.length} projects`} delay={0.7} />
         <Words as="h1" inView={false} delay={0.95} className="display" text="Things I've built, tested and shipped." />
       </section>
 

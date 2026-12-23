@@ -8,6 +8,7 @@ import Project from './pages/Project'
 import About from './pages/About'
 import Experience from './pages/Experience'
 import Contact from './pages/Contact'
+import Certificates from './pages/Certificates'
 import NotFound from './pages/NotFound'
 
 function Routed() {
@@ -21,6 +22,7 @@ function Routed() {
         <Route path="/work/:slug" element={<Project />} />
         <Route path="/about" element={<About />} />
         <Route path="/experience" element={<Experience />} />
+        <Route path="/certificates" element={<Certificates />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

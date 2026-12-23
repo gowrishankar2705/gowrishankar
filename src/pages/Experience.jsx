@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useSpring } from 'motion/react'
 import { EASE } from '../hooks'
 import { RESUME, ROLES } from '../data'
-import { Arrow, FadeUp, Page, Words } from '../components/Motion'
+import { Arrow, FadeUp, Page, Scramble, Words } from '../components/Motion'
 import PageExpand from '../components/PageExpand'
 import { img } from '../data'
 
@@ -14,7 +14,7 @@ export default function Experience() {
   return (
     <Page title="Experience">
       <section className="wrap page-head">
-        <p className="eyebrow">Experience</p>
+        <Scramble className="eyebrow" text="Experience" delay={0.7} />
         <Words as="h1" inView={false} delay={0.95} className="display" text="Since July 2025 at Forge, building AI products end to end." />
       </section>
 
@@ -42,8 +42,8 @@ export default function Experience() {
                 {r.pts.map((t, k) => (
                   <motion.li
                     key={t}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, x: -18, filter: 'blur(4px)' }}
+                    whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
                     viewport={{ once: true, margin: '0px 0px -6% 0px' }}
                     transition={{ duration: 0.7, ease: EASE, delay: k * 0.04 }}
                   >

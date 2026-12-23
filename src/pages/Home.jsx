@@ -32,7 +32,7 @@ function Intro() {
           dim={0}
           fade={0.3}
           theme="light"
-          tileColor="#E9E2D9"
+          tileColor="#E6E1D6"
         />
         <div className="wrap hero-inner">
           <motion.div
@@ -150,7 +150,7 @@ function Story() {
 
 export default function Home() {
   return (
-    <Page label="Gowrishankar S">
+    <Page label="Gowrishankar S" variant="classic">
       <Intro />
       <Selected />
       <WhatIDo />

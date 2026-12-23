@@ -120,3 +120,62 @@ export const ROLES = [
     ],
   },
 ]
+
+/* ---------- Certificates (from the "My Certificate" Drive folder) ---------- */
+export const CERT_GROUPS = [
+  ['all', 'All'],
+  ['ai', 'Data & AI'],
+  ['xr', 'AR / XR'],
+  ['unity', 'Unity & C#'],
+  ['android', 'Android'],
+  ['workshop', 'Workshops'],
+]
+const cv = (code) => `https://coursera.org/verify/${code}`
+const C = (id, group, title, issuer, via, date, sort, extra = {}) => ({
+  id, group, title, issuer, via, date, sort,
+  thumb: `${import.meta.env.BASE_URL}certs/thumb/${id}.jpg`,
+  full: `${import.meta.env.BASE_URL}certs/full/${id}.jpg`,
+  ...extra,
+})
+
+export const CERTS = [
+  // Specializations
+  C('ar-xr-for-everybody', 'xr', 'Extended Reality for Everybody', 'University of Michigan', 'Coursera', 'Mar 2025', '2025-03-09',
+    { spec: 3, note: 'Specialization covering XR technology, interaction design and building apps with WebXR, Unity and Unreal.' }),
+  C('cs-specialization', 'unity', 'C# Programming for Unity Game Development', 'University of Colorado System', 'Coursera', 'Feb 2025', '2025-02-28',
+    { spec: 4, note: 'Specialization in C# and object-oriented programming for Unity games, from first scripts to full game systems.' }),
+  C('an-specialization', 'android', 'Android App Development', 'Vanderbilt University', 'Coursera', 'Oct 2024', '2024-10-29',
+    { spec: 5, note: 'Specialization in Java for Android, app components, maintainable app engineering and a capstone app.' }),
+
+  // AR / XR
+  C('ar-webxr-unity-unreal', 'xr', 'Developing AR/VR/MR/XR Apps with WebXR, Unity & Unreal', 'University of Michigan', 'Coursera', 'Mar 2025', '2025-03-09', { verify: cv('COTV7WBIC58A') }),
+  C('ar-ux-interaction', 'xr', 'User Experience & Interaction Design for AR/VR/MR/XR', 'University of Michigan', 'Coursera', 'Feb 2025', '2025-02-28', { verify: cv('9IXOAQGQG14A') }),
+  C('ar-indoor-navigation', 'xr', 'Indoor Navigation System Using Augmented Reality', 'Kumaraguru College of Technology', 'Coursera', 'Oct 2024', '2024-10-29', { verify: cv('AVU38QM8CM0U') }),
+  C('ar-intro-xr', 'xr', 'Intro to AR/VR/MR/XR: Technologies, Applications & Issues', 'University of Michigan', 'Coursera', 'Oct 2024', '2024-10-19', { verify: cv('43ZXC7LQF00K') }),
+
+  // Unity & C#
+  C('cs-intermediate-oop-unity', 'unity', 'Intermediate Object-Oriented Programming for Unity Games', 'University of Colorado System', 'Coursera', 'Feb 2025', '2025-02-28', { verify: cv('TETXXNY4YYG6') }),
+  C('cs-class-development', 'unity', 'C# Class Development', 'University of Colorado System', 'Coursera', 'Feb 2025', '2025-02-27', { verify: cv('7LUR7I3GUKWS') }),
+  C('cs-more-csharp-unity', 'unity', 'More C# Programming and Unity', 'University of Colorado System', 'Coursera', 'Jan 2025', '2025-01-23', { verify: cv('OU0GNMJ2PZCN') }),
+  C('cs-intro-csharp-unity', 'unity', 'Introduction to C# Programming and Unity', 'University of Colorado System', 'Coursera', 'Jan 2025', '2025-01-23', { verify: cv('GHL2NOLSCSTM') }),
+
+  // Android
+  C('an-mooc', 'android', 'Capstone MOOC for Android App Development', 'Vanderbilt University', 'Coursera', 'Oct 2024', '2024-10-29', { verify: cv('XV7LV67B2GQ8') }),
+  C('an-maintainable-apps', 'android', 'Engineering Maintainable Android Apps', 'Vanderbilt University', 'Coursera', 'Oct 2024', '2024-10-15', { verify: cv('2684Y946FJ5O') }),
+  C('an-components-services', 'android', 'Android App Components: Services, Local IPC and Content Providers', 'Vanderbilt University', 'Coursera', 'Oct 2024', '2024-10-01', { verify: cv('E9376ZF7G8FO') }),
+  C('an-app-components', 'android', 'Android App Components: Intents, Activities and Broadcast Receivers', 'Vanderbilt University', 'Coursera', 'Sep 2024', '2024-09-21', { verify: cv('DUFE4L1H98K1') }),
+  C('an-java-for-android', 'android', 'Java for Android', 'Vanderbilt University', 'Coursera', 'Sep 2024', '2024-09-04', { verify: cv('BTY8FHV91876') }),
+
+  // Data & AI
+  C('ot-power-bi', 'ai', 'Data Visualization with Power BI', 'Great Learning Academy', null, 'Jul 2024', '2024-07-15', { verify: 'https://www.mygreatlearning.com/certificate/SDUHKGYO' }),
+  C('ot-ibm-ml', 'ai', 'Machine Learning with Python (ML0101EN)', 'IBM', 'Cognitive Class', 'Jun 2024', '2024-06-20', { verify: 'https://courses.cognitiveclass.ai/certificates/b55dfbd94d2247eb8a3396bd8ac2b3ba' }),
+  C('ot-cisco', 'ai', 'Data Analytics Essentials', 'Cisco Networking Academy', null, 'Jun 2024', '2024-06-12'),
+  C('ot-accenture', 'ai', 'Data Analytics and Visualization Job Simulation', 'Accenture', 'Forage', 'Dec 2023', '2023-12-31'),
+  C('ot-reinforcement', 'ai', 'Reinforcement Learning with Python', 'Great Learning Academy', null, 'Oct 2023', '2023-10-15', { verify: 'https://www.mygreatlearning.com/certificate/EXWOBNNE' }),
+
+  // Workshops
+  C('ot-fullstack', 'workshop', 'Full Stack Development with React', 'Kumaraguru School of Innovation', 'Rampex Technologies', 'Aug 2023', '2023-08-05',
+    { note: 'Six-day training programme, 31 July to 5 August 2023.' }),
+  C('ot-iot', 'workshop', 'IoT Application Development', 'Kumaraguru School of Innovation', 'Innovate Solutions', 'Jul 2023', '2023-07-28',
+    { note: 'Two-day workshop with assessments, Certificate of Merit.' }),
+]
