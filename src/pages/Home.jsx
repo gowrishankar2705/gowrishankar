@@ -31,8 +31,8 @@ function Intro() {
           spotlight={0}
           dim={0}
           fade={0.3}
-          theme="light"
-          tileColor="#E6E1D6"
+          theme="dark"
+          tileColor="#17191C"
         />
         <div className="wrap hero-inner">
           <motion.div
